@@ -1,6 +1,6 @@
 # Factory System (front-end)
 
-Página web del taller de reparaciones Factory System. Consume la API del repositorio del back-end: _(pega aquí el enlace del repo del back)_.
+Página web del taller de reparaciones Factory System. Consume la API del repositorio del back-end: https://github.com/davidesper735/factory-backend
 
 Hecha con HTML, CSS y JavaScript, sin frameworks. Los datos vienen de la API con `fetch`. El `localStorage` solo guarda el token de sesión.
 
