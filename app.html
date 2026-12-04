@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes - Factory System</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra">
+        <h1>Órdenes de reparación</h1>
+        <div class="barra-derecha">
+            <span id="rol" class="etiqueta"></span>
+            <button type="button" id="boton-salir" class="boton secundario">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="contenido">
+        <p id="mensaje" class="mensaje" hidden></p>
+
+        <section class="herramientas">
+            <input type="search" id="buscador" placeholder="Buscar por cliente, cédula, equipo o número" aria-label="Buscar órdenes">
+            <select id="filtro-estado" aria-label="Filtrar por estado"></select>
+            <button type="button" id="boton-nueva" class="boton primario">+ Nueva orden</button>
+        </section>
+
+        <p id="vacio" class="vacio" hidden>No hay órdenes para mostrar.</p>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N.º</th>
+                        <th>Cliente</th>
+                        <th>Equipo</th>
+                        <th>Falla</th>
+                        <th>Estado</th>
+                        <th>Ingreso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Ventana para crear y editar una orden -->
+    <dialog id="dialogo-orden">
+        <form id="form-orden" novalidate>
+            <h2 id="titulo-orden"></h2>
+            <p class="error-general" data-error="general"></p>
+
+            <div class="campos">
+                <div>
+                    <label for="orden-cliente">Cliente</label>
+                    <input type="text" id="orden-cliente" name="cliente">
+                    <p class="error" data-error="cliente"></p>
+                </div>
+                <div>
+                    <label for="orden-cedula">Cédula</label>
+                    <input type="text" id="orden-cedula" name="cedula" inputmode="numeric">
+                    <p class="error" data-error="cedula"></p>
+                </div>
+                <div>
+                    <label for="orden-telefono">Teléfono</label>
+                    <input type="text" id="orden-telefono" name="telefono" inputmode="numeric">
+                    <p class="error" data-error="telefono"></p>
+                </div>
+                <div>
+                    <label for="orden-equipo">Equipo</label>
+                    <input type="text" id="orden-equipo" name="equipo">
+                    <p class="error" data-error="equipo"></p>
+                </div>
+                <div class="ancho-completo">
+                    <label for="orden-falla">Falla reportada</label>
+                    <input type="text" id="orden-falla" name="falla">
+                    <p class="error" data-error="falla"></p>
+                </div>
+                <div class="ancho-completo">
+                    <label for="orden-diagnostico">Diagnóstico técnico</label>
+                    <textarea id="orden-diagnostico" name="diagnostico" rows="3"></textarea>
+                    <p class="error" data-error="diagnostico"></p>
+                </div>
+                <div>
+                    <label for="orden-estado">Estado</label>
+                    <select id="orden-estado" name="estado"></select>
+                    <p class="error" data-error="estado"></p>
+                </div>
+            </div>
+
+            <div class="botones">
+                <button type="button" id="cancelar-orden" class="boton secundario">Cancelar</button>
+                <button type="submit" class="boton primario">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Ventana de confirmación para eliminar -->
+    <dialog id="dialogo-eliminar">
+        <h2 id="titulo-eliminar"></h2>
+        <p id="resumen-eliminar"></p>
+        <p id="error-eliminar" class="error-general"></p>
+        <div class="botones">
+            <button type="button" id="cancelar-eliminar" class="boton secundario">Cancelar</button>
+            <button type="button" id="confirmar-eliminar" class="boton peligro">Eliminar</button>
+        </div>
+    </dialog>
+
+    <script type="module" src="js/pages/app.page.js"></script>
+</body>
+</html>

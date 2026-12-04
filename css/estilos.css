@@ -1,0 +1,378 @@
+/* ---------- Base (escritorio) ---------- */
+:root {
+    --azul: #1d4ed8;
+    --azul-oscuro: #1e40af;
+    --texto: #1f2937;
+    --gris: #6b7280;
+    --borde: #d1d5db;
+    --fondo: #f3f4f6;
+    --blanco: #ffffff;
+    --rojo: #dc2626;
+    --rojo-claro: #fef2f2;
+    --verde: #15803d;
+    --verde-claro: #f0fdf4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+h1, h2 {
+    margin: 0;
+}
+
+/* ---------- Formularios ---------- */
+label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font: inherit;
+    background: var(--blanco);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--azul);
+    outline-offset: 1px;
+}
+
+/* Campo con error: borde y fondo rojos */
+.invalido {
+    border-color: var(--rojo);
+    background: var(--rojo-claro);
+}
+
+/* Mensaje de error debajo de cada campo */
+.error {
+    min-height: 1.1rem;
+    margin: 0.2rem 0 0.6rem;
+    font-size: 0.85rem;
+    color: var(--rojo);
+}
+
+/* Mensaje de error para todo el formulario */
+.error-general {
+    margin: 0.8rem 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--rojo);
+    border-radius: 6px;
+    background: var(--rojo-claro);
+    color: var(--rojo);
+    font-size: 0.9rem;
+}
+
+.error-general:empty {
+    display: none;
+}
+
+/* Aviso que aparece unos segundos */
+.mensaje {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.mensaje.exito {
+    border: 1px solid var(--verde);
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.mensaje.error {
+    min-height: 0;
+    border: 1px solid var(--rojo);
+    background: var(--rojo-claro);
+    color: var(--rojo);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+    padding: 0.55rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton.primario {
+    background: var(--azul);
+    color: var(--blanco);
+}
+
+.boton.primario:hover {
+    background: var(--azul-oscuro);
+}
+
+.boton.secundario {
+    background: var(--blanco);
+    border-color: var(--borde);
+    color: var(--texto);
+}
+
+.boton.peligro {
+    background: var(--rojo);
+    color: var(--blanco);
+}
+
+.boton.pequeno {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+.enlace {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--azul);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- Página de acceso (index.html) ---------- */
+.pagina-acceso {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.tarjeta {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+    border-radius: 10px;
+    background: var(--blanco);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.subtitulo {
+    margin: 0.3rem 0 1.5rem;
+    color: var(--gris);
+}
+
+.tarjeta h2 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.tarjeta .boton.primario {
+    width: 100%;
+}
+
+.cambio {
+    margin: 1.2rem 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ---------- Panel (app.html) ---------- */
+.barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.barra h1 {
+    font-size: 1.3rem;
+}
+
+.barra-derecha {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.etiqueta {
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    background: var(--fondo);
+    font-size: 0.8rem;
+    color: var(--gris);
+}
+
+.contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.herramientas {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.herramientas input {
+    flex: 1;
+}
+
+.herramientas select {
+    width: 200px;
+}
+
+.vacio {
+    padding: 2rem;
+    text-align: center;
+    color: var(--gris);
+}
+
+/* ---------- Tabla ---------- */
+.tabla-contenedor {
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--blanco);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--fondo);
+    text-align: left;
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+th {
+    background: #f9fafb;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+td select {
+    padding: 0.3rem 0.4rem;
+    font-size: 0.85rem;
+}
+
+.acciones {
+    display: flex;
+    gap: 0.4rem;
+}
+
+/* ---------- Ventanas (dialog) ---------- */
+dialog {
+    width: min(560px, 92vw);
+    padding: 1.5rem;
+    border: none;
+    border-radius: 10px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+dialog h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+    margin-top: 1rem;
+}
+
+.ancho-completo {
+    grid-column: 1 / -1;
+}
+
+.botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+/* ---------- Tableta ---------- */
+@media (max-width: 900px) {
+    .barra {
+        padding: 1rem;
+    }
+
+    .herramientas select {
+        width: 160px;
+    }
+}
+
+/* ---------- Celular: cada fila se vuelve una tarjeta ---------- */
+@media (max-width: 640px) {
+    .herramientas {
+        flex-direction: column;
+    }
+
+    .herramientas select {
+        width: 100%;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .tabla-contenedor {
+        background: none;
+    }
+
+    thead {
+        display: none;
+    }
+
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
+    }
+
+    tr {
+        margin-bottom: 0.8rem;
+        padding: 0.4rem 0;
+        border-radius: 8px;
+        background: var(--blanco);
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        border-bottom: none;
+        text-align: right;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        color: var(--gris);
+    }
+
+    .barra h1 {
+        font-size: 1.05rem;
+    }
+}
